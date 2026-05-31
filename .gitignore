@@ -1,3 +1,12 @@
 .venv
+notebooks/
 *.DS_Store
-*.csv
+
+input/*.csv
+output/*
+train_data/*.csv
+data/*.csv
+
+!input/.gitkeep
+!output/.gitkeep
+!train_data/.gitkeep

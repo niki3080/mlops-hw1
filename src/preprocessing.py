@@ -6,9 +6,14 @@ import logging
 # Import extra modules
 from geopy.distance import great_circle
 from sklearn.impute import SimpleImputer 
+from loader import load_train_file
+
 
 logger = logging.getLogger(__name__)
 RANDOM_STATE = 42
+
+TRAIN_PATH = './train_data/train.csv'
+
 
 def add_time_features(df):
     logger.debug('Adding time features...')
@@ -59,7 +64,8 @@ def load_train_data():
     n_cats = 50
 
     # Import Train dataset
-    train = pd.read_csv('./train_data/train.csv').drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+    train = load_train_file(TRAIN_PATH)
+
     logger.info('Raw train data imported. Shape: %s', train.shape)
 
     # Add some simple time features
